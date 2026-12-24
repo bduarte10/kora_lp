@@ -2,12 +2,12 @@ import { site } from "./site";
 
 export const about = {
   eyebrow: "Quem faz",
-  title: "Uma pessoa responde pelo seu relatório.",
+  title: "A nossa equipe responde pelo seu relatório.",
   body: [
-    "A Kora GEO é a consultoria de Bruno Duarte, engenheiro de software. É ele quem assina o contrato e responde pelo relatório da sua clínica.",
+    "A Kora GEO é o serviço da Kora para clínicas odontológicas. O contrato é com a nossa empresa, e a equipe responde pelo relatório da sua clínica.",
     "A pesquisa de setembro que está nesta página foi feita assim: pergunta por pergunta, com data e print.",
   ],
-  person: { name: "Bruno Duarte", role: "Fundador", initials: "BD" },
+  team: { name: "Equipe Kora", detail: "São Paulo", initial: "K" },
   facts: [
     { label: "Razão social", value: site.legalName },
     { label: "CNPJ", value: site.cnpj },
