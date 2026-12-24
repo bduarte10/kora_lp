@@ -1,11 +1,11 @@
-import { site } from "@/content/site";
+import { hub } from "@/content/hub";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: site.name,
-    description: site.description,
+    name: hub.name,
+    short_name: hub.name,
+    description: hub.description,
     start_url: "/",
     display: "standalone",
     background_color: "#F6F5F2",

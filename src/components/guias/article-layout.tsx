@@ -37,7 +37,7 @@ export function ArticleLayout({ guide }: { guide: Guide }) {
       <JsonLd data={buildFaqJsonLd(guide.faq)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: "Início", url: site.url },
+          { name: site.name, url: `${site.url}${site.geoPath}` },
           { name: "Guias", url: `${site.url}/guias` },
           { name: guide.title, url },
         ])}
@@ -45,8 +45,8 @@ export function ArticleLayout({ guide }: { guide: Guide }) {
 
       <div className="mx-auto max-w-2xl">
         <nav aria-label="Navegação estrutural" className="text-sm text-foreground-subtle">
-          <Link href="/" className="hover:text-foreground">
-            Início
+          <Link href={site.geoPath} className="hover:text-foreground">
+            {site.name}
           </Link>
           <span className="mx-1.5">/</span>
           <Link href="/guias" className="hover:text-foreground">

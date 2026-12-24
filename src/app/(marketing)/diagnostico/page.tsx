@@ -48,8 +48,8 @@ const breadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 1,
-      name: "Início",
-      item: site.url,
+      name: site.name,
+      item: `${site.url}${site.geoPath}`,
     },
     {
       "@type": "ListItem",
@@ -69,7 +69,7 @@ export default function DiagnosticApplicationPage() {
         <header className="border-b border-border bg-background/90 backdrop-blur-xl">
           <div className="container-page flex min-h-16 items-center justify-between gap-4 py-3">
             <a
-              href="/"
+              href={site.geoPath}
               className="text-base font-semibold tracking-[-0.04em]"
               aria-label={`${site.name}, início`}
             >
@@ -77,7 +77,7 @@ export default function DiagnosticApplicationPage() {
             </a>
             <div className="flex items-center gap-3">
               <a
-                href="/"
+                href={site.geoPath}
                 className="hidden items-center gap-2 text-sm font-medium text-foreground-muted transition hover:text-foreground sm:inline-flex"
               >
                 <ArrowLeft size={15} />

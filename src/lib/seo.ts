@@ -1,10 +1,12 @@
 import { faq } from "@/content/faq";
+import { hub } from "@/content/hub";
 import { offer } from "@/content/offer";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import type { Metadata } from "next";
 
 const siteUrl = site.url;
+const geoUrl = `${siteUrl}${site.geoPath}`;
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,10 +29,6 @@ export const baseMetadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   category: "technology",
-  alternates: {
-    canonical: "/",
-    languages: { "pt-BR": "/" },
-  },
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -68,16 +66,16 @@ export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
-  name: site.name,
-  alternateName: site.alternateNames,
+  name: hub.name,
+  alternateName: [site.name, ...site.alternateNames.filter((name) => name !== hub.name)],
   legalName: site.legalName,
   taxID: site.cnpj,
   foundingDate: site.foundingDate,
   url: siteUrl,
   logo: `${siteUrl}/favicon.svg`,
   image: `${siteUrl}${site.defaultOgImage}`,
-  description: site.description,
-  slogan: site.tagline,
+  description: hub.description,
+  slogan: hub.tagline,
   telephone: `+${site.contact.whatsappNumber.replace(/\D/g, "")}`,
   areaServed: { "@type": "Country", name: "Brazil" },
   address: {
@@ -110,9 +108,9 @@ export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  name: site.name,
+  name: hub.name,
   url: siteUrl,
-  description: site.description,
+  description: hub.description,
   inLanguage: "pt-BR",
   publisher: { "@id": `${siteUrl}/#organization` },
 };
@@ -147,7 +145,7 @@ export const professionalServiceJsonLd = {
   "@type": "ProfessionalService",
   name: site.name,
   description: site.description,
-  url: siteUrl,
+  url: geoUrl,
   image: `${siteUrl}${site.defaultOgImage}`,
   areaServed: { "@type": "Country", name: "Brazil" },
   serviceType: "Presença no Google, no Maps e em respostas de IA para clínicas odontológicas",
@@ -219,7 +217,10 @@ export function buildArticleJsonLd(article: {
 
 export const faqJsonLd = buildFaqJsonLd(faq);
 
-export const breadcrumbJsonLd = buildBreadcrumbJsonLd([{ name: "Início", url: siteUrl }]);
+export const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: "Início", url: siteUrl },
+  { name: site.name, url: geoUrl },
+]);
 
 export function jsonLdString(data: object) {
   return JSON.stringify(data);

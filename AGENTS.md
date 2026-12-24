@@ -2,7 +2,7 @@
 
 ## Project
 
-KORA — Landing page de implantação de IA & automação para PMEs brasileiras. Premium cinematográfico, motion-first.
+KORA — a home (`/`) é o hub de ferramentas da Kora (`src/content/hub.ts`), com voz de equipe ("a gente"). A Kora GEO, para clínicas odontológicas, fica em `/geo` (`src/content/site.ts` e demais arquivos de `src/content`).
 
 ## Stack
 

@@ -16,6 +16,11 @@
   --color-coral-soft: rgb(var(--kora-coral-soft));
   --color-cream: rgb(var(--kora-cream));
 
+  --color-tool-green: rgb(var(--tool-green));
+  --color-tool-blue: rgb(var(--tool-blue));
+  --color-tool-plum: rgb(var(--tool-plum));
+  --color-tool-olive: rgb(var(--tool-olive));
+
   --color-background: rgb(var(--bg));
   --color-background-elev: rgb(var(--bg-elev));
   --color-background-card: rgb(var(--bg-card));
