@@ -28,7 +28,7 @@ export function Nav() {
     >
       <div className="container-page flex h-16 items-center justify-between">
         <a
-          href="/"
+          href={site.geoPath}
           className="text-base font-semibold tracking-[-0.04em] text-foreground"
           aria-label={`${site.name}, início`}
         >

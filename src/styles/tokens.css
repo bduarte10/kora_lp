@@ -15,6 +15,12 @@
   --kora-coral-deep: 122 57 36; /* #7A3924 — hover/active */
   --kora-coral-soft: 184 104 80; /* #B86850 — accent raro sobre cream */
 
+  /* Faixas das ferramentas na home (cream por cima, contraste AA) */
+  --tool-green: 31 74 61; /* #1F4A3D */
+  --tool-blue: 39 67 122; /* #27437A */
+  --tool-plum: 91 47 94; /* #5B2F5E */
+  --tool-olive: 107 74 14; /* #6B4A0E */
+
   /* Aurora orbs — tons quentes complementares para gradient ambient */
   --aurora-peach: 199 117 98; /* #C77562 */
   --aurora-gold: 168 116 64; /* #A87440 */

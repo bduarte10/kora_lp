@@ -39,7 +39,7 @@ export default function GuiasIndexPage() {
       <JsonLd data={itemListJsonLd} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: "Início", url: site.url },
+          { name: site.name, url: `${site.url}${site.geoPath}` },
           { name: "Guias", url: `${site.url}/guias` },
         ])}
       />

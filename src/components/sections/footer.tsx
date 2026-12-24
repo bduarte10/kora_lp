@@ -34,6 +34,11 @@ export function Footer() {
                   Guias
                 </a>
               </li>
+              <li>
+                <a href="/" className="text-foreground-muted hover:text-foreground">
+                  Outras ferramentas da Kora
+                </a>
+              </li>
             </ul>
           </div>
 

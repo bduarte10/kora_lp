@@ -35,6 +35,8 @@ export const site = {
   tagline: "Presença no Google e em IA para clínicas odontológicas",
   description: `A Kora GEO faz clínicas odontológicas aparecerem quando o paciente procura no Google, no Maps e no ChatGPT, e mostra todo mês o que mudou. Mensalidade a partir de ${monthlyFrom}.`,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://koraintelligence.com.br",
+  // A home é o hub de ferramentas (content/hub.ts); a página da Kora GEO fica aqui.
+  geoPath: "/geo",
   locale: "pt-BR",
   defaultOgImage: "/opengraph-image",
 
@@ -71,11 +73,11 @@ export const site = {
   },
 
   nav: [
-    { href: "/#mensalidade", label: "O que entra" },
-    { href: "/#preco", label: "Preço" },
-    { href: "/#processo", label: "Como funciona" },
-    { href: "/#relatorio", label: "O relatório" },
-    { href: "/#faq", label: "FAQ" },
+    { href: "/geo#mensalidade", label: "O que entra" },
+    { href: "/geo#preco", label: "Preço" },
+    { href: "/geo#processo", label: "Como funciona" },
+    { href: "/geo#relatorio", label: "O relatório" },
+    { href: "/geo#faq", label: "FAQ" },
   ],
 } as const;
 

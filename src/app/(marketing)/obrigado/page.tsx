@@ -28,7 +28,7 @@ export default function ThankYouPage() {
           Quer adiantar? Chame agora
         </TrackedLink>
         <a
-          href="/"
+          href={site.geoPath}
           className="mt-4 flex items-center justify-center gap-2 text-sm text-foreground-muted transition hover:text-foreground"
         >
           <ArrowLeft size={16} aria-hidden />
