@@ -33,11 +33,11 @@ export function About() {
                 aria-hidden
                 className="flex h-16 w-16 items-center justify-center rounded-full bg-coral text-xl font-semibold text-cream"
               >
-                {about.person.initials}
+                {about.team.initial}
               </span>
               <div>
-                <p className="font-medium">{about.person.name}</p>
-                <p className="text-sm text-foreground-subtle">{about.person.role}</p>
+                <p className="font-medium">{about.team.name}</p>
+                <p className="text-sm text-foreground-subtle">{about.team.detail}</p>
               </div>
             </div>
             <dl className="mt-7 space-y-4 border-t border-border pt-6 text-sm">
