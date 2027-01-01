@@ -1,37 +1,98 @@
-import { methodology } from "./methodology";
-import { site } from "./site";
+export type HeroCapability = {
+  id: "sites" | "sistemas" | "automacoes";
+  tabLabel: string;
+  windowLabel: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: Array<{
+    id: string;
+    label: string;
+    meta: string;
+    status: string;
+  }>;
+  footerLabel: string;
+  footerHint: string;
+};
 
-const [questions, cited] = methodology.research.stats;
+const capabilities: HeroCapability[] = [
+  {
+    id: "sites",
+    tabLabel: "Sites",
+    windowLabel: "Site comercial · arquitetura de conversão",
+    badge: "Interface ilustrativa",
+    title: "Landing page rápida, clara e pronta para vender",
+    subtitle:
+      "Estrutura pensada para carregar em menos de 1s no celular, ranquear no Google e em IAs e converter visitante em conversa real.",
+    items: [
+      { id: "s1", label: "Carregamento", meta: "Core Web Vitals", status: "LCP 0,8s" },
+      { id: "s2", label: "Busca & IA", meta: "Schema + Semântica", status: "SEO & GEO técnico" },
+      { id: "s3", label: "Captação", meta: "Rastreamento GTM", status: "WhatsApp + CRM" },
+    ],
+    footerLabel: "Experiência mobile-first em cada tela",
+    footerHint: "Design exclusivo sem template genérico",
+  },
+  {
+    id: "sistemas",
+    tabLabel: "Sistemas",
+    windowLabel: "Operação interna · substituindo planilhas",
+    badge: "Interface ilustrativa",
+    title: "Painel central onde sua equipe executa e acompanha",
+    subtitle:
+      "Fluxos sob medida para tirar pedidos, aprovações, estoque ou atendimento do caos de planilhas e grupos soltos.",
+    items: [
+      { id: "w1", label: "Pipeline & tarefas", meta: "Regras do seu negócio", status: "Ativo" },
+      { id: "w2", label: "Permissões", meta: "Acesso por equipe", status: "Auditável" },
+      { id: "w3", label: "Dados ao vivo", meta: "Indicadores limpos", status: "Tempo real" },
+    ],
+    footerLabel: "Banco de dados e código 100% da sua empresa",
+    footerHint: "Cresce conforme a operação escala",
+  },
+  {
+    id: "automacoes",
+    tabLabel: "IA & Automação",
+    windowLabel: "Fluxo comercial · WhatsApp conectado ao CRM",
+    badge: "Interface ilustrativa",
+    title: "Menos trabalho repetitivo no atendimento e no backoffice",
+    subtitle:
+      "Integramos WhatsApp, formulários, agenda e CRM com triagem assistida por IA e passagem limpa para o time humano.",
+    items: [
+      { id: "a1", label: "Entrada", meta: "WhatsApp ou site", status: "Triagem com IA" },
+      { id: "a2", label: "Registro", meta: "Dados estruturados", status: "CRM atualizado" },
+      { id: "a3", label: "Handoff", meta: "Contexto pronto", status: "Equipe humana" },
+    ],
+    footerLabel: "Sem deixar o cliente no vácuo fora do horário",
+    footerHint: "Regras claras de aprovação e sigilo",
+  },
+];
 
 export const hero = {
-  eyebrow: "Para clínicas odontológicas",
-  headlineLines: [
-    "O paciente pergunta à\u00a0IA.",
-    "Ela cita algumas clínicas.",
-    "A sua é uma delas?",
-  ],
+  eyebrow: "Estúdio de software & IA · São Paulo",
+  headlineLines: ["Resolva um gargalo.", "Construa o próximo passo."],
   description:
-    "A Kora GEO cuida, todo mês, das informações que o Google e o ChatGPT usam para indicar uma clínica. E mostra, com print e data, o que mudou.",
-  primaryCta: "Ver onde minha clínica aparece",
-  note: "Grátis, em 15 min pelo WhatsApp",
-  price: `A partir de ${site.pricing.monthlyFrom}/mês`,
-  proof: {
-    value: `${cited.value} de ${questions.value}`,
-    label:
-      "respostas reais do Google com IA citaram clínicas pelo nome. Amostra da Kora GEO em São Paulo, set/2026.",
-  },
-  photo: { src: "/images/hero-paciente.jpg", alt: "Mulher sorrindo enquanto olha o celular" },
-  answer: {
-    query: "implante em Moema",
-    label: "Visão geral criada por IA",
-    intro:
-      "Para implante em Moema, estas clínicas são bem avaliadas e explicam o tratamento no site:",
-    cited: [
-      { id: "a", name: "Clínica A", detail: "4,9 · Av. Ibirapuera" },
-      { id: "b", name: "Clínica B", detail: "4,8 · Moema" },
-      { id: "c", name: "Clínica C", detail: "4,8 · Vila Nova Conceição" },
-    ],
-    missing: "Sua clínica não aparece aqui",
-    caption: "Exemplo ilustrativo. Na análise gratuita, fazemos essa pergunta com o seu bairro.",
-  },
+    "Projetamos e desenvolvemos sites de alta conversão, sistemas web sob medida e automações com IA para empresas que querem vender mais e operar sem planilhas.",
+  primaryCta: "Iniciar um projeto",
+  secondaryCta: "Ver projetos no ar",
+  metaNote: "Conversa técnica gratuita de 20 min · Escopo fechado · Código 100% seu",
+  caption:
+    "Interfaces ilustrativas do padrão de design e engenharia que entregamos em cada frente.",
+  capabilities,
+  trustStrip: [
+    {
+      value: "Código 100% seu",
+      label: "repositório, domínio e infraestrutura no nome da sua empresa",
+    },
+    {
+      value: "2 a 8 semanas",
+      label: "do desenho das telas à publicação, com entregas visíveis toda semana",
+    },
+    {
+      value: "Design + engenharia",
+      label: "você fala direto com quem desenha a interface e programa",
+    },
+    {
+      value: "Escopo fechado",
+      label: "valor, etapas e prazo combinados antes de começar",
+    },
+  ],
 } as const;

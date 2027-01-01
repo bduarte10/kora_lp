@@ -8,10 +8,14 @@ import type { MDXComponents } from "mdx/types";
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h2: ({ children }) => (
-      <h2 className="display-balanced mt-12 scroll-mt-28 text-[length:var(--fs-h2)]">{children}</h2>
+      <h2 className="display-balanced mt-12 scroll-mt-28 text-[length:var(--fs-h2)] text-foreground">
+        {children}
+      </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mt-8 scroll-mt-28 text-lg font-semibold tracking-[-0.02em]">{children}</h3>
+      <h3 className="mt-8 scroll-mt-28 text-lg font-semibold tracking-[-0.02em] text-foreground">
+        {children}
+      </h3>
     ),
     p: ({ children }) => <p className="mt-4 leading-relaxed text-foreground-muted">{children}</p>,
     ul: ({ children }) => (
@@ -24,14 +28,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     a: ({ href, children }) => (
       <a
         href={href}
-        className="font-medium text-coral underline underline-offset-2 hover:text-coral-deep"
+        className="font-medium text-copper-light underline underline-offset-2 hover:text-copper-rim"
       >
         {children}
       </a>
     ),
     strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
     blockquote: ({ children }) => (
-      <blockquote className="mt-6 border-l-2 border-coral pl-4 text-foreground-muted italic">
+      <blockquote className="mt-6 border-l-2 border-copper-light pl-4 text-foreground-muted italic">
         {children}
       </blockquote>
     ),
@@ -41,19 +45,19 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </div>
     ),
     th: ({ children }) => (
-      <th className="border border-border bg-background-elev px-3 py-2 text-left font-semibold">
+      <th className="border border-white/[0.1] bg-surface px-3 py-2 text-left font-semibold text-foreground">
         {children}
       </th>
     ),
     td: ({ children }) => (
-      <td className="border border-border px-3 py-2 text-foreground-muted">{children}</td>
+      <td className="border border-white/[0.1] px-3 py-2 text-foreground-muted">{children}</td>
     ),
     code: ({ children }) => (
-      <code className="rounded-sm bg-background-elev px-1.5 py-0.5 font-mono text-sm">
+      <code className="rounded-sm bg-surface px-1.5 py-0.5 font-mono text-sm text-foreground">
         {children}
       </code>
     ),
-    hr: () => <hr className="mt-10 border-border" />,
+    hr: () => <hr className="mt-10 border-white/[0.08]" />,
     ...components,
   };
 }

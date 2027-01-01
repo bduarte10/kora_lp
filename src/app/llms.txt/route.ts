@@ -1,8 +1,7 @@
 import { type GuideGroup, groupLabels, guides } from "@/content/guias/registry";
+import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
-// Gera /llms.txt no padrão llmstxt.org a partir do conteúdo do site — mantém-se
-// em sincronia automática quando novos guias são adicionados ao registry.
 export const dynamic = "force-static";
 
 function buildLlmsTxt(): string {
@@ -14,15 +13,18 @@ function buildLlmsTxt(): string {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} (também ${site.alternateNames.join(", ")}) — ${site.tagline}. Atende clínicas odontológicas no Brasil com uma mensalidade de GEO: presença no Google, no Maps e em respostas de ChatGPT, Gemini e Google com IA, com perfil do Google, avaliações e páginas de procedimento cuidados todo mês. Mede a presença todo mês com as mesmas perguntas de paciente. Atendimento em português, base em São Paulo, Brasil.`,
+    `${site.name} (também ${site.alternateNames.join(", ")}) — ${site.tagline}. Estúdio de design de produto, engenharia web e automações com IA em São Paulo, Brasil. Desenvolve sites de alta conversão, sistemas web sob medida, MVPs, geradores automáticos de documentos e fluxos de WhatsApp conectados ao CRM, com escopo fechado e código 100% do cliente.`,
     "",
     "Não confundir com a Kora Intelligence (koraintelligence.com), plataforma internacional de IA sem relação com esta empresa.",
     "",
     "## Páginas",
-    `- [Kora](${base}/): lista de ferramentas da Kora.`,
-    `- [${site.name}](${base}${site.geoPath}): o que entra na mensalidade para clínicas, preço, método e perguntas frequentes.`,
-    `- [Aplicação](${base}/diagnostico): formulário para clínicas, mensalidade de ${site.pricing.monthlyFrom} por clínica, com piloto de 3 meses.`,
-    `- [Guias](${base}/guias): conteúdo answer-first sobre GEO, automação de atendimento e IA aplicada.`,
+    `- [${site.name}](${base}/): abordagem, serviços, projetos em produção, formatos de trabalho e perguntas frequentes.`,
+    `- [Briefing](${base}/diagnostico): formulário rápido para iniciar um projeto.`,
+    `- [Guias](${base}/guias): conteúdo prático sobre GEO, automação de atendimento e IA aplicada.`,
+    `- [Ferramentas próprias](${base}${site.toolsPath}): aplicações web mantidas pela Kora.`,
+    "",
+    "## Projetos em produção",
+    ...projects.map((p) => `- [${p.name}](${p.href}): ${p.summary}`),
     "",
   ];
 

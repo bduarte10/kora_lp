@@ -10,18 +10,16 @@ type Props = {
   as?: "div" | "section" | "p" | "span" | "li" | "header" | "article";
 };
 
-export function Reveal({ children, delay = 0, y = 24, className, as: Tag = "div" }: Props) {
+export function Reveal({ children, delay = 0, y = 20, className, as: Tag = "div" }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Never hide content that is already above or entering the initial viewport.
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.92) return;
 
     let cancelled = false;
     let cleanup: (() => void) | undefined;
@@ -36,15 +34,22 @@ export function Reveal({ children, delay = 0, y = 24, className, as: Tag = "div"
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
+            duration: 0.72,
             delay,
-            ease: "expo.out",
-            scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" },
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              toggleActions: "play none none none",
+              once: true,
+            },
           },
         );
         cleanup = () => {
           tween.scrollTrigger?.kill();
           tween.kill();
+          gsap.set(el, { clearProps: "opacity,transform" });
         };
       },
     );
@@ -56,7 +61,7 @@ export function Reveal({ children, delay = 0, y = 24, className, as: Tag = "div"
   }, [delay, y]);
 
   return (
-    <Tag ref={ref as never} className={className} style={{ opacity: 0 }}>
+    <Tag ref={ref as never} className={className}>
       {children}
     </Tag>
   );

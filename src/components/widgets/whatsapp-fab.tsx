@@ -24,12 +24,12 @@ export function WhatsAppFab() {
       onClick={() => pushEvent({ event: "whatsapp_click", label: "WhatsApp", location: "fab" })}
       aria-label={`Conversar com ${site.name} no WhatsApp`}
       className={cn(
-        "fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background shadow-lg transition-all duration-300",
-        "hover:scale-[1.03] hover:opacity-95",
-        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 pointer-events-none",
+        "glass-bar fixed right-5 bottom-5 z-30 inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 text-sm font-medium text-foreground transition-all duration-300",
+        "hover:border-white/[0.2] hover:bg-surface-elev",
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >
-      <MessageCircle size={18} aria-hidden />
+      <MessageCircle size={17} className="text-copper-light" aria-hidden />
       <span>WhatsApp</span>
     </a>
   );

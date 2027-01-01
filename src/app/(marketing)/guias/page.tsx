@@ -6,16 +6,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Guias: GEO, presença em IA e automação de atendimento",
+  title: "Guias: desenvolvimento web, automação e presença em IA",
   description:
-    "Guias práticos da Kora GEO sobre presença em IA, como ser citado por ChatGPT, Gemini e Perplexity, e automação de atendimento — incluindo o que clínicas podem automatizar sem quebrar sigilo.",
+    "Guias práticos da Kora sobre SEO técnico, presença em IAs (GEO), automação de atendimento no WhatsApp e boas práticas para projetos digitais.",
   alternates: { canonical: "/guias" },
   openGraph: {
     type: "website",
     url: "/guias",
-    title: "Guias Kora GEO: presença em IA e automação de atendimento",
+    title: "Guias Kora: presença em IA e automação",
     description:
-      "Guias práticos sobre GEO, presença em IA e automação de atendimento, com uma série focada em clínicas e consultórios.",
+      "Respostas diretas sobre como ser encontrado por Google e IAs e automatizar atendimento com segurança.",
   },
 };
 
@@ -24,7 +24,7 @@ const groupOrder: GuideGroup[] = ["fundamentos", "clinicas"];
 const itemListJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Guias Kora GEO",
+  name: "Guias Kora",
   itemListElement: guides.map((g, i) => ({
     "@type": "ListItem",
     position: i + 1,
@@ -35,28 +35,29 @@ const itemListJsonLd = {
 
 export default function GuiasIndexPage() {
   return (
-    <div className="container-page py-16 sm:py-20">
+    <div className="container-page pt-32 pb-24 sm:pt-36">
       <JsonLd data={itemListJsonLd} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: site.name, url: `${site.url}${site.geoPath}` },
+          { name: site.name, url: `${site.url}/` },
           { name: "Guias", url: `${site.url}/guias` },
         ])}
       />
 
       <header className="max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-wider text-coral-deep">Guias</p>
-        <h1 className="display mt-3 text-[length:var(--fs-h1)] leading-[1.1]">
-          Presença em IA e automação — explicadas sem enrolação
+        <p className="eyebrow">Guias</p>
+        <h1 className="display mt-4 text-[length:var(--fs-h1)] text-foreground">
+          Presença em IA e automação, explicadas sem enrolação
         </h1>
-        <p className="mt-4 leading-relaxed text-foreground-muted">
-          Respostas diretas sobre como aparecer nas respostas de IA e automatizar atendimento sem
-          quebrar sigilo. A mensalidade da Kora GEO cuida da presença de clínicas odontológicas no
-          Google e em IA; automação de atendimento não faz parte dela.
+        <p className="mt-5 leading-relaxed text-foreground-muted">
+          Artigos práticos da Kora sobre arquitetura web, otimização para mecanismos de resposta com
+          IA e automação segura de atendimento para empresas brasileiras.
         </p>
       </header>
 
-      <div className="mt-14 space-y-14">
+      <div className="kora-beam mt-10" aria-hidden />
+
+      <div className="mt-12 space-y-14">
         {groupOrder.map((group) => {
           const items = guides.filter((g) => g.group === group);
           if (items.length === 0) return null;
@@ -64,21 +65,21 @@ export default function GuiasIndexPage() {
             <section key={group} aria-labelledby={`group-${group}`}>
               <h2
                 id={`group-${group}`}
-                className="font-mono text-xs uppercase tracking-wider text-foreground-faint"
+                className="font-mono text-xs uppercase tracking-[0.08em] text-copper-light"
               >
                 {groupLabels[group]}
               </h2>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {items.map((g) => (
                   <li key={g.slug}>
                     <Link
                       href={`/guias/${g.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition hover:border-coral"
+                      className="group flex h-full flex-col rounded-[20px] border border-white/[0.08] bg-surface p-6 transition hover:border-white/[0.18] hover:bg-surface-elev"
                     >
-                      <h3 className="font-semibold leading-snug text-foreground group-hover:text-coral">
+                      <h3 className="text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-copper-light">
                         {g.title}
                       </h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground-muted">
+                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-foreground-muted">
                         {g.description}
                       </p>
                     </Link>

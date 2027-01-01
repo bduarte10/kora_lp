@@ -18,7 +18,7 @@ export default function GlobalError({
 
   return (
     <html lang="pt-BR" className={GeistSans.variable}>
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen bg-obsidian text-foreground antialiased">
         <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
           <h1 className="display-balanced text-[length:var(--fs-h2)]">Algo deu errado</h1>
           <p className="mt-3 leading-relaxed text-foreground-muted">
@@ -28,7 +28,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-coral px-5 py-3 text-sm font-medium text-cream transition hover:bg-coral-deep"
+            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-foreground px-6 text-sm font-semibold text-obsidian transition hover:bg-foreground/90"
           >
             Tentar novamente
           </button>

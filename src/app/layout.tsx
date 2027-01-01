@@ -14,16 +14,13 @@ import "./globals.css";
 export const metadata = baseMetadata;
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#171717" },
-  ],
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
 
 const skipLinkClass =
-  "absolute left-4 top-4 z-[100] -translate-y-24 rounded-sm bg-foreground px-4 py-2 text-sm font-medium text-background focus-visible:translate-y-0 focus-visible:outline-none";
+  "absolute left-4 top-4 z-[100] -translate-y-24 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-obsidian focus-visible:translate-y-0 focus-visible:outline-none";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

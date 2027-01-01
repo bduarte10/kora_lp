@@ -25,7 +25,7 @@ export function CountUp({ value }: { value: string }) {
         el.textContent = `0${rest}`;
         const tween = gsap.to(counter, {
           n: target,
-          duration: 1.2,
+          duration: 0.7,
           ease: "power2.out",
           onUpdate: () => {
             el.textContent = `${Math.round(counter.n)}${rest}`;

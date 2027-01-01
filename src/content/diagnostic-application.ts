@@ -1,26 +1,25 @@
 export const diagnosticApplication = {
   route: "/diagnostico",
-  title: "Prefere que a gente chame você?",
+  title: "Conte o que você quer construir.",
   description:
-    "Deixe nome, clínica e bairro. A gente faz a pergunta que o seu paciente faria ao Google e à IA e chama você no WhatsApp com o que apareceu.",
+    "Deixe seu contato e um resumo rápido do cenário. Fazemos uma leitura técnica antes de chamar você no WhatsApp para alinhar escopo, prazo e próximos passos.",
   expectations: [
     {
       label: "Tempo",
       value: "Menos de 1 minuto",
-      description: "Quatro campos. O resto a gente conversa.",
+      description: "Quatro campos diretos. Os detalhes conversamos juntos.",
     },
     {
-      label: "Antes de chamar",
-      value: "A pergunta do seu bairro",
-      description:
-        "Rodamos no Google com IA e no ChatGPT e vemos quem aparece no lugar da clínica.",
+      label: "Antes da conversa",
+      value: "Leitura técnica do cenário",
+      description: "Olhamos seu site ou operação atual para já chegar com caminhos práticos.",
     },
     {
       label: "Retorno",
       value: "Em até 1 dia útil",
-      description: "Pelo WhatsApp que você informar, sem compromisso.",
+      description: "Direto no WhatsApp informado, sem pressão comercial.",
     },
   ],
   footerNote:
-    "Ao enviar, você concorda com nossa política de privacidade. Usamos seus dados para responder este contato e, se você quiser seguir, enviar uma proposta.",
+    "Ao enviar, você concorda com nossa política de privacidade. Usamos seus dados apenas para responder este briefing e, se fizer sentido, enviar uma proposta.",
 } as const;

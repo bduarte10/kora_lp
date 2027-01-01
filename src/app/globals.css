@@ -2,25 +2,39 @@
 @import "../styles/tokens.css";
 
 @theme inline {
-  --color-ink: rgb(var(--kora-ink));
-  --color-ink-soft: rgb(var(--kora-ink-soft));
-  --color-paper: rgb(var(--kora-paper));
-  --color-paper-warm: rgb(var(--kora-paper-warm));
-  --color-bone: rgb(var(--kora-bone));
-  --color-stone: rgb(var(--kora-stone));
-  --color-mist: rgb(var(--kora-mist));
-  --color-fog: rgb(var(--kora-fog));
+  /* Obsidian & titanium surfaces */
+  --color-obsidian: rgb(var(--kora-obsidian));
+  --color-canvas: rgb(var(--kora-canvas));
+  --color-surface: rgb(var(--kora-surface));
+  --color-surface-elev: rgb(var(--kora-surface-elev));
+  --color-surface-input: rgb(var(--kora-surface-input));
+  --color-glass: rgb(var(--kora-glass));
 
-  --color-coral: rgb(var(--kora-coral));
-  --color-coral-deep: rgb(var(--kora-coral-deep));
-  --color-coral-soft: rgb(var(--kora-coral-soft));
-  --color-cream: rgb(var(--kora-cream));
+  /* Ceramic light proof surfaces */
+  --color-ceramic: rgb(var(--kora-ceramic));
+  --color-ceramic-soft: rgb(var(--kora-ceramic-soft));
+  --color-ceramic-border: rgb(var(--kora-ceramic-border));
+  --color-ceramic-ink: rgb(var(--kora-ceramic-ink));
+  --color-ceramic-muted: rgb(var(--kora-ceramic-muted));
+  --color-ceramic-subtle: rgb(var(--kora-ceramic-subtle));
 
-  --color-tool-green: rgb(var(--tool-green));
-  --color-tool-blue: rgb(var(--tool-blue));
-  --color-tool-plum: rgb(var(--tool-plum));
-  --color-tool-olive: rgb(var(--tool-olive));
+  /* Kora Terracotta / Copper */
+  --color-copper: rgb(var(--kora-copper));
+  --color-copper-deep: rgb(var(--kora-copper-deep));
+  --color-copper-light: rgb(var(--kora-copper-light));
+  --color-copper-glow: rgb(var(--kora-copper-glow));
+  --color-copper-bright: rgb(var(--kora-copper-bright));
+  --color-copper-rim: rgb(var(--kora-copper-rim));
+  --color-copper-umber: rgb(var(--kora-copper-umber));
 
+  /* Semantic status */
+  --color-positive: rgb(var(--kora-positive));
+  --color-positive-light: rgb(var(--kora-positive-light));
+  --color-positive-bg-light: rgb(var(--kora-positive-bg-light));
+  --color-warning-light: rgb(var(--kora-warning-light));
+  --color-warning-bg-light: rgb(var(--kora-warning-bg-light));
+
+  /* Role tokens */
   --color-background: rgb(var(--bg));
   --color-background-elev: rgb(var(--bg-elev));
   --color-background-card: rgb(var(--bg-card));
@@ -29,16 +43,36 @@
   --color-foreground-muted: rgb(var(--fg-muted));
   --color-foreground-subtle: rgb(var(--fg-subtle));
   --color-foreground-faint: rgb(var(--fg-faint));
-
   --color-border: rgb(var(--border));
   --color-border-strong: rgb(var(--border-strong));
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Legacy aliases mapped to new system */
+  --color-ink: rgb(var(--kora-obsidian));
+  --color-ink-soft: rgb(var(--kora-fg-muted));
+  --color-paper: rgb(var(--kora-surface));
+  --color-paper-warm: rgb(var(--kora-surface-elev));
+  --color-bone: rgb(var(--kora-surface));
+  --color-stone: rgb(var(--kora-fg-subtle));
+  --color-mist: rgb(var(--kora-fg-faint));
+  --color-fog: rgb(var(--kora-fg-muted));
+  --color-coral: rgb(var(--kora-copper-light));
+  --color-coral-deep: rgb(var(--kora-copper));
+  --color-coral-soft: rgb(var(--kora-copper-glow));
+  --color-cream: rgb(var(--kora-fg));
 
+  /* Typography */
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
+  --radius-inner: var(--radius-inner);
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --radius-window: var(--radius-window);
   --radius-lg: var(--radius-lg);
 }
 
@@ -53,10 +87,11 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
+    background-color: rgb(var(--kora-obsidian));
   }
 
   body {
-    background: rgb(var(--bg));
+    background-color: rgb(var(--bg));
     color: rgb(var(--fg));
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv01", "cv02", "cv03", "cv04";
@@ -70,28 +105,19 @@
     letter-spacing: var(--tracking-display);
     line-height: var(--leading-display);
   }
+
   .display-balanced {
     font-weight: 500;
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
   }
+
   .eyebrow {
     font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
-    color: rgb(var(--fg-muted));
+    color: rgb(var(--kora-copper-light));
     font-weight: 500;
-  }
-
-  /* Cream variations para texto sobre superfície coral */
-  .text-cream-muted {
-    color: rgb(var(--kora-cream) / 0.78);
-  }
-  .text-cream-faint {
-    color: rgb(var(--kora-cream) / 0.55);
-  }
-  .border-cream-faint {
-    border-color: rgb(var(--kora-cream) / 0.25);
   }
 
   .container-page {
@@ -100,12 +126,14 @@
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
+
   .container-narrow {
     width: 100%;
     max-width: var(--container-narrow);
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
+
   .container-text {
     width: 100%;
     max-width: var(--container-text);
@@ -116,40 +144,87 @@
   .section {
     padding-block: var(--space-section);
   }
+
   .section-sm {
     padding-block: var(--space-section-sm);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--kora-coral));
+    outline: 2px solid rgb(var(--kora-copper-light));
     outline-offset: 3px;
     border-radius: var(--radius-xs);
   }
 
   ::selection {
-    background: rgb(var(--kora-coral) / 0.28);
-    color: rgb(var(--fg));
+    background: rgb(var(--kora-copper) / 0.45);
+    color: rgb(var(--kora-fg));
   }
 
-  /* Section anchor: rule vertical coral 2px à esquerda do eyebrow */
-  .section-anchor {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
+  section[id] {
+    scroll-margin-top: 6rem;
   }
-  .section-anchor::before {
-    content: "";
-    display: inline-block;
-    height: 1rem;
-    width: 2px;
-    background: rgb(var(--kora-coral));
-  }
-  /* Variant: cream anchor para uso sobre superfície coral */
-  .section-anchor-cream::before {
-    background: rgb(var(--kora-cream));
+}
+
+@layer components {
+  /* Apple-style frosted glass chrome (nav pill, banners, FAB) */
+  .glass-bar {
+    background: rgb(var(--kora-surface) / 0.86);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: var(--shadow-inset-top), 0 18px 48px rgb(0 0 0 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.11);
   }
 
-  .aurora-bg {
+  .glass-card {
+    background: rgb(var(--kora-glass) / 0.44);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--shadow-inset-top);
+    border: 1px solid rgb(255 255 255 / 0.07);
+  }
+
+  .glass-card:hover {
+    background: rgb(var(--kora-glass) / 0.56);
+    border-color: rgb(255 255 255 / 0.12);
+  }
+
+  .glass-btn {
+    background: rgb(255 255 255 / 0.08);
+    color: rgb(var(--kora-fg));
+    border: 1px solid rgb(255 255 255 / 0.12);
+    transition: background-color var(--dur-fast) var(--ease-apple), border-color var(--dur-fast)
+      var(--ease-apple);
+  }
+
+  .glass-btn:hover {
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  /* Signature circular terracotta sphere matching @kora.solucoes avatar */
+  .kora-emblem {
+    background: radial-gradient(
+      circle at 30% 25%,
+      rgb(var(--kora-copper-bright)) 0%,
+      rgb(var(--kora-copper)) 54%,
+      rgb(var(--kora-copper-umber)) 100%
+    );
+    box-shadow: inset 0 1px 1px rgb(var(--kora-copper-rim) / 0.35), 0 6px 18px
+      rgb(var(--kora-copper) / 0.32);
+  }
+
+  /* Subtle warm copper micro-grain overlay shared by horizon stages */
+  .kora-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Hero sculptural convex warm copper planetary horizon (zero purple) */
+  .kora-horizon-top {
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -157,58 +232,314 @@
     z-index: 0;
   }
 
-  /* Hero: a resposta de IA monta clínica por clínica; a do leitor chega por último */
-  .answer-item {
-    opacity: 0;
-    animation: answer-in 0.6s var(--ease-out-expo) forwards;
+  .kora-horizon-top::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: clamp(320px, 42svh, 390px);
+    width: max(1800px, 165vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgb(var(--kora-copper-umber) / 0.42) 0%,
+      rgb(var(--kora-obsidian)) 38%
+    );
+    box-shadow:
+      0 -2px 0 0 rgb(var(--kora-copper-rim) / 0.85),
+      0 -6px 28px 0 rgb(var(--kora-copper-glow) / 0.68),
+      0 -26px 110px 8px rgb(var(--kora-copper) / 0.48),
+      0 -90px 220px 24px rgb(var(--kora-copper-umber) / 0.4),
+      inset 0 2px 36px rgb(var(--kora-copper-glow) / 0.35);
   }
-  .answer-item:nth-child(1) {
-    animation-delay: 0.7s;
+
+  @media (min-width: 768px) {
+    .kora-horizon-top::before {
+      top: clamp(230px, 31svh, 320px);
+    }
   }
-  .answer-item:nth-child(2) {
-    animation-delay: 0.95s;
+
+  .kora-horizon-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--kora-obsidian) / 0.18) 0%,
+      transparent 45%,
+      rgb(var(--kora-canvas)) 100%
+    );
   }
-  .answer-item:nth-child(3) {
-    animation-delay: 1.2s;
+
+  /* Closing CTA sculptural inverted concave copper horizon */
+  .kora-horizon-bottom {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
   }
-  .answer-missing {
-    animation: answer-in 0.6s var(--ease-out-expo) 1.9s forwards, answer-nudge 0.5s ease-in-out 2.5s;
+
+  .kora-horizon-bottom::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: clamp(56px, 10svh, 110px);
+    width: max(1700px, 155vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 50% 100%,
+      rgb(var(--kora-copper-umber) / 0.38) 0%,
+      rgb(var(--kora-obsidian)) 34%
+    );
+    box-shadow:
+      0 2px 0 0 rgb(var(--kora-copper-rim) / 0.82),
+      0 6px 26px 0 rgb(var(--kora-copper-glow) / 0.62),
+      0 28px 100px 6px rgb(var(--kora-copper) / 0.42),
+      0 80px 180px 18px rgb(var(--kora-copper-umber) / 0.34),
+      inset 0 -2px 32px rgb(var(--kora-copper-glow) / 0.28);
   }
-  [data-play="false"] .answer-item {
-    animation-play-state: paused;
+
+  .kora-horizon-bottom::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(var(--kora-surface) / 0.35) 0%,
+      transparent 28%,
+      rgb(var(--kora-canvas)) 100%
+    );
   }
-  @keyframes answer-in {
+
+  /* Subtle warm studio bloom behind UI mockup stages */
+  .kora-stage-glow {
+    background: radial-gradient(
+      68% 60% at 50% 55%,
+      rgb(var(--kora-copper) / 0.28) 0%,
+      rgb(var(--kora-copper-umber) / 0.16) 42%,
+      rgb(var(--kora-obsidian)) 100%
+    );
+  }
+
+  /* Warm copper hairline section beam (echoing Monkay horizontal dividers) */
+  .kora-beam {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--kora-copper-rim) / 0.72) 0%,
+      rgb(var(--kora-copper-glow) / 0.55) 28%,
+      rgb(var(--kora-copper) / 0.22) 60%,
+      rgb(255 255 255 / 0.06) 100%
+    );
+  }
+
+  /* Native <details>/<summary> FAQ accordion (accessible, Ctrl+F searchable) */
+  .kora-faq details {
+    background: rgb(var(--kora-glass) / 0.44);
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-inset-top);
+    transition: background-color var(--dur-fast) var(--ease-apple), border-color var(--dur-fast)
+      var(--ease-apple);
+  }
+
+  .kora-faq details:hover {
+    background: rgb(var(--kora-glass) / 0.56);
+    border-color: rgb(255 255 255 / 0.11);
+  }
+
+  .kora-faq details[open] {
+    background: rgb(var(--kora-glass) / 0.66);
+    border-color: rgb(255 255 255 / 0.14);
+  }
+
+  .kora-faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    color: rgb(var(--kora-fg));
+    font-weight: 500;
+    font-size: clamp(1rem, 0.35vw + 0.92rem, 1.1875rem);
+    line-height: 1.35;
+    border-radius: var(--radius-card);
+  }
+
+  .kora-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .kora-faq summary::after {
+    content: "";
+    flex-shrink: 0;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background-color: rgb(255 255 255 / 0.07);
+    background-image: linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px 1.5px, 1.5px 14px;
+    color: rgb(var(--kora-fg));
+  }
+
+  .kora-faq details[open] > summary::after {
+    background-color: rgb(var(--kora-fg));
+    border-color: rgb(var(--kora-fg));
+    color: rgb(var(--kora-obsidian));
+    rotate: 45deg;
+  }
+
+  .kora-faq details::details-content {
+    /* biome-ignore lint/correctness/noUnknownProperty: Standard CSS property for progressive intrinsic-height disclosure animation. */
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .kora-faq details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  .kora-faq .faq-answer {
+    padding: 0 1.5rem 1.5rem;
+    color: rgb(var(--kora-fg-muted));
+    max-width: 68ch;
+    line-height: var(--leading-relaxed);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kora-faq summary::after {
+      transition: rotate 0.24s var(--ease-apple), background-color 0.2s var(--ease-apple), color
+        0.2s var(--ease-apple);
+    }
+
+    .kora-faq details::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--ease-apple);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .kora-faq summary {
+      padding: 1.5rem 1.75rem;
+    }
+    .kora-faq .faq-answer {
+      padding: 0 1.75rem 1.75rem;
+    }
+  }
+
+  /* Responsive container-query report table (modern-web-guidance pattern) */
+  .report-table-wrap {
+    container-type: inline-size;
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    --col-question: "Pergunta do paciente";
+    --col-where: "Onde perguntamos";
+    --col-date: "Data";
+    --col-result: "Resultado";
+  }
+
+  @container (width < 560px) {
+    .report-table,
+    .report-table thead,
+    .report-table tbody,
+    .report-table tr,
+    .report-table td {
+      display: block;
+    }
+
+    .report-table thead {
+      display: none;
+    }
+
+    .report-table tbody tr {
+      padding: 0.875rem 0.75rem;
+      border-bottom: 1px solid rgb(var(--kora-ceramic-border));
+    }
+
+    .report-table tbody td {
+      padding: 0.2rem 0;
+      text-align: left;
+    }
+
+    .report-table tbody td[data-col-label]::before {
+      content: attr(data-col-label) ": ";
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgb(var(--kora-ceramic-subtle));
+    }
+
+    .report-table tbody td[data-col-primary="true"] {
+      padding-bottom: 0.375rem;
+    }
+  }
+
+  /* Accessible prose styling for dark-mode MDX guides & legal pages */
+  .kora-legal-prose {
+    color: rgb(var(--kora-fg-muted));
+  }
+  .kora-legal-prose strong {
+    color: rgb(var(--kora-fg));
+  }
+  .kora-legal-prose h2 {
+    color: rgb(var(--kora-fg));
+    padding-top: 0.75rem;
+  }
+  .kora-legal-prose a {
+    color: rgb(var(--kora-copper-light));
+    text-underline-offset: 3px;
+  }
+  .kora-legal-prose a:hover {
+    color: rgb(var(--kora-copper-rim));
+  }
+
+  /* Visually hidden utility keeping content accessible to screen readers */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Hero AI preview staged item entrance (no hidden fallback for reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-fade-in {
+      animation: hero-soft-in 0.55s var(--ease-apple) both;
+    }
+  }
+
+  @keyframes hero-soft-in {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
     }
-  }
-  @keyframes answer-nudge {
-    0%,
-    100% {
-      transform: none;
-    }
-    25% {
-      transform: translateX(-4px);
-    }
-    75% {
-      transform: translateX(4px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .answer-item {
-      opacity: 1;
-      animation: none;
-    }
-  }
-
-  /* Âncora: pousa o título abaixo do nav fixo, sem o vazio do padding da seção */
-  section[id] {
-    scroll-margin-top: 5rem;
   }
 }

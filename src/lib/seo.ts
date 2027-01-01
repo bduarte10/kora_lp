@@ -1,12 +1,10 @@
 import { faq } from "@/content/faq";
-import { hub } from "@/content/hub";
 import { offer } from "@/content/offer";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import type { Metadata } from "next";
 
 const siteUrl = site.url;
-const geoUrl = `${siteUrl}${site.geoPath}`;
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,12 +16,12 @@ export const baseMetadata: Metadata = {
   applicationName: site.name,
   generator: "Next.js",
   keywords: [
-    "marketing para clínica odontológica",
-    "avaliações no Google para dentista",
-    "clínica odontológica no Google",
-    "aparecer no ChatGPT",
-    "GEO para clínicas",
-    "presença em IA",
+    "desenvolvimento de sites sob medida",
+    "criação de sistemas web",
+    "automação com IA para empresas",
+    "automação de WhatsApp e CRM",
+    "estúdio de software São Paulo",
+    "landing page de alta conversão",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -66,16 +64,16 @@ export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
-  name: hub.name,
-  alternateName: [site.name, ...site.alternateNames.filter((name) => name !== hub.name)],
+  name: site.name,
+  alternateName: site.alternateNames,
   legalName: site.legalName,
   taxID: site.cnpj,
   foundingDate: site.foundingDate,
   url: siteUrl,
   logo: `${siteUrl}/favicon.svg`,
   image: `${siteUrl}${site.defaultOgImage}`,
-  description: hub.description,
-  slogan: hub.tagline,
+  description: site.description,
+  slogan: site.tagline,
   telephone: `+${site.contact.whatsappNumber.replace(/\D/g, "")}`,
   areaServed: { "@type": "Country", name: "Brazil" },
   address: {
@@ -87,16 +85,16 @@ export const organizationJsonLd = {
     addressCountry: site.contact.address.country,
   },
   knowsAbout: [
-    "GEO (Generative Engine Optimization)",
-    "Presença de clínicas odontológicas no Google e em IA",
-    "Google Business Profile e avaliações",
-    "Publicidade odontológica e Código de Ética Odontológica",
-    "Dados estruturados e entidade de marca",
+    "Desenvolvimento de sites e landing pages de alta conversão",
+    "Sistemas web sob medida e MVPs",
+    "Automação de processos e WhatsApp com IA",
+    "SEO técnico e GEO (Generative Engine Optimization)",
+    "Design de produto e interfaces responsivas",
   ],
-  sameAs: Object.values(site.social),
+  sameAs: [site.social.linkedin, site.social.instagram],
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "customer support",
+    contactType: "sales",
     areaServed: "BR",
     availableLanguage: "Portuguese",
     telephone: `+${site.contact.whatsappNumber.replace(/\D/g, "")}`,
@@ -108,9 +106,9 @@ export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  name: hub.name,
+  name: site.name,
   url: siteUrl,
-  description: hub.description,
+  description: site.description,
   inLanguage: "pt-BR",
   publisher: { "@id": `${siteUrl}/#organization` },
 };
@@ -120,23 +118,12 @@ export const offerServiceJsonLd = {
   "@type": "Service",
   name: offer.title,
   description: offer.description,
-  serviceType: "Presença no Google, no Maps e em respostas de IA para clínicas odontológicas",
+  serviceType: "Desenvolvimento de software sob medida, sites e automações com IA",
   provider: { "@id": `${siteUrl}/#organization` },
   areaServed: { "@type": "Country", name: "Brazil" },
   audience: {
     "@type": "BusinessAudience",
-    audienceType: "Clínicas odontológicas",
-  },
-  offers: {
-    "@type": "Offer",
-    url: `${siteUrl}/diagnostico`,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      priceCurrency: "BRL",
-      minPrice: site.pricing.monthlyFromBRL,
-      unitCode: "MON",
-      unitText: "mês",
-    },
+    audienceType: "Empresas brasileiras",
   },
 };
 
@@ -145,10 +132,10 @@ export const professionalServiceJsonLd = {
   "@type": "ProfessionalService",
   name: site.name,
   description: site.description,
-  url: geoUrl,
+  url: siteUrl,
   image: `${siteUrl}${site.defaultOgImage}`,
   areaServed: { "@type": "Country", name: "Brazil" },
-  serviceType: "Presença no Google, no Maps e em respostas de IA para clínicas odontológicas",
+  serviceType: "Estúdio de software, sites de conversão e automação com IA",
   address: {
     "@type": "PostalAddress",
     streetAddress: site.contact.address.street,
@@ -217,10 +204,7 @@ export function buildArticleJsonLd(article: {
 
 export const faqJsonLd = buildFaqJsonLd(faq);
 
-export const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: "Início", url: siteUrl },
-  { name: site.name, url: geoUrl },
-]);
+export const breadcrumbJsonLd = buildBreadcrumbJsonLd([{ name: site.name, url: siteUrl }]);
 
 export function jsonLdString(data: object) {
   return JSON.stringify(data);

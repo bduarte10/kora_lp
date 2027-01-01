@@ -1,22 +1,23 @@
 import { z } from "zod";
 
 export const segmentOptions = [
-  "Implante e reabilitação",
-  "Estética",
-  "Ortodontia",
-  "Clínica geral",
-  "Rede ou franquia",
+  "Site ou landing page",
+  "Sistema web sob medida",
+  "Automação com IA / WhatsApp",
+  "MVP ou produto digital",
+  "SEO & presença em IA",
 ] as const;
 
+// Mantém as chaves originais (clinic, location) para compatibilidade com scripts/lead-webhook.gs.
 export const leadFieldsSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome").max(120),
-  clinic: z.string().trim().min(2, "Informe o nome da clínica").max(160),
+  clinic: z.string().trim().min(2, "Informe o nome da empresa").max(160),
   phone: z
     .string()
     .trim()
     .max(20)
     .refine((v) => v.replace(/\D/g, "").length >= 10, "Informe o WhatsApp com DDD"),
-  location: z.string().trim().min(3, "Informe o bairro e a cidade").max(160),
+  location: z.string().trim().min(3, "Informe sua cidade ou objetivo").max(160),
   segment: z.string().max(80).optional(),
   website: z.string().max(200).optional(),
 });

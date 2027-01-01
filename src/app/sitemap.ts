@@ -15,10 +15,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}${site.geoPath}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/diagnostico`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/diagnostico`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/guias`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...guideEntries,
+    {
+      url: `${base}${site.toolsPath}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
     {
       url: `${base}/politica-de-privacidade`,
       lastModified: now,

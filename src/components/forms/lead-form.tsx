@@ -8,17 +8,18 @@ import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const formId = "diagnostic-application";
-const formVariant = "short_v2";
+const formVariant = "studio_v1";
 
 const fallbackMessage = (lead: Lead) =>
-  `Oi, sou ${lead.name}, da ${lead.clinic} (${lead.location}). Tentei deixar meu contato no site e não foi. Quero ver como a clínica aparece no Google e na IA.`;
+  `Oi, sou ${lead.name}, da ${lead.clinic} (${lead.location}). Tentei enviar meu briefing no site e não foi. Quero conversar sobre um projeto.`;
 
 export function LeadForm() {
   const router = useRouter();
+  const baseId = useId();
   const [submitting, setSubmitting] = useState(false);
   const [failed, setFailed] = useState<Lead | null>(null);
   const submissionId = useRef<string | null>(null);
@@ -40,7 +41,6 @@ export function LeadForm() {
   const onSubmit = async (data: LeadFields) => {
     setSubmitting(true);
     setFailed(null);
-    // O mesmo id em todos os reenvios deste formulário: o webhook grava só uma vez.
     submissionId.current ??= crypto.randomUUID();
     const lead: Lead = {
       ...data,
@@ -75,30 +75,58 @@ export function LeadForm() {
     }
   };
 
+  const nameId = `${baseId}-name`;
+  const companyId = `${baseId}-company`;
+  const phoneId = `${baseId}-phone`;
+  const goalId = `${baseId}-goal`;
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Seu nome" error={errors.name?.message}>
-          <input {...register("name")} autoComplete="name" className={inputCls} />
-        </Field>
-        <Field label="Clínica" error={errors.clinic?.message}>
-          <input {...register("clinic")} autoComplete="organization" className={inputCls} />
-        </Field>
-        <Field label="WhatsApp com DDD" error={errors.phone?.message}>
+        <Field htmlFor={nameId} label="Seu nome" error={errors.name?.message}>
           <input
+            id={nameId}
+            {...register("name")}
+            autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${nameId}-error` : undefined}
+            className={inputCls}
+          />
+        </Field>
+        <Field htmlFor={companyId} label="Empresa ou negócio" error={errors.clinic?.message}>
+          <input
+            id={companyId}
+            {...register("clinic")}
+            autoComplete="organization"
+            aria-invalid={Boolean(errors.clinic)}
+            aria-describedby={errors.clinic ? `${companyId}-error` : undefined}
+            className={inputCls}
+          />
+        </Field>
+        <Field htmlFor={phoneId} label="WhatsApp com DDD" error={errors.phone?.message}>
+          <input
+            id={phoneId}
             {...register("phone")}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             placeholder="(11) 90000-0000"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
             className={inputCls}
           />
         </Field>
-        <Field label="Bairro e cidade da clínica" error={errors.location?.message}>
+        <Field
+          htmlFor={goalId}
+          label="Cidade ou principal objetivo"
+          error={errors.location?.message}
+        >
           <input
+            id={goalId}
             {...register("location")}
-            autoComplete="address-level2"
-            placeholder="Moema, São Paulo"
+            placeholder="Ex.: novo site em SP"
+            aria-invalid={Boolean(errors.location)}
+            aria-describedby={errors.location ? `${goalId}-error` : undefined}
             className={inputCls}
           />
         </Field>
@@ -106,9 +134,10 @@ export function LeadForm() {
 
       <fieldset>
         <legend className="text-sm font-medium text-foreground-muted">
-          Foco da clínica <span className="font-normal text-foreground-subtle">(opcional)</span>
+          O que você quer construir{" "}
+          <span className="font-normal text-foreground-subtle">(opcional)</span>
         </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {segmentOptions.map((option) => {
             const active = segment === option;
             return (
@@ -118,10 +147,10 @@ export function LeadForm() {
                 aria-pressed={active}
                 onClick={() => setValue("segment", active ? "" : option)}
                 className={cn(
-                  "min-h-11 rounded-full border px-4 text-sm transition hover:border-coral",
+                  "min-h-11 rounded-full border px-4 text-sm transition",
                   active
-                    ? "border-coral bg-paper-warm text-foreground"
-                    : "border-border bg-background text-foreground-muted",
+                    ? "border-copper-light bg-copper/20 text-foreground"
+                    : "border-white/[0.12] bg-surface-input text-foreground-muted hover:border-white/[0.24] hover:text-foreground",
                 )}
               >
                 {option}
@@ -131,7 +160,6 @@ export function LeadForm() {
         </div>
       </fieldset>
 
-      {/* Campo invisível para robôs; pessoas não veem nem alcançam pelo teclado. */}
       <input
         {...register("website")}
         type="text"
@@ -141,10 +169,10 @@ export function LeadForm() {
         className="absolute left-[-9999px] h-px w-px opacity-0"
       />
 
-      {failed && (
-        <div role="alert" className="rounded-md border border-coral bg-coral/[0.06] p-4">
-          <p className="text-sm font-medium text-coral-deep">
-            Não conseguimos registrar seu contato agora.
+      {failed ? (
+        <div role="alert" className="rounded-[16px] border border-copper-light/40 bg-copper/15 p-4">
+          <p className="text-sm font-semibold text-foreground">
+            Não conseguimos registrar seu briefing agora.
           </p>
           <p className="mt-1 text-sm text-foreground-muted">
             Mande pelo WhatsApp: a mensagem já vai com os seus dados.
@@ -154,43 +182,61 @@ export function LeadForm() {
             target="_blank"
             rel="noreferrer"
             onClick={() => pushEvent({ event: "whatsapp_click", location: "form-fallback" })}
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition hover:bg-foreground/90"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-obsidian transition hover:bg-foreground/90"
           >
             <MessageCircle size={16} aria-hidden />
             Enviar pelo WhatsApp
           </a>
         </div>
-      )}
+      ) : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-base font-semibold text-background transition hover:bg-foreground/90 disabled:opacity-60 sm:w-auto"
+        className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-semibold text-obsidian transition hover:bg-foreground/90 disabled:opacity-60 sm:w-auto"
       >
         {submitting ? <Loader2 size={18} className="animate-spin" aria-hidden /> : null}
-        Quero que me chamem
-        {!submitting && (
+        Enviar e aguardar contato
+        {!submitting ? (
           <ArrowRight
             size={16}
-            className="transition-transform duration-300 group-hover:translate-x-0.5"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden
           />
-        )}
+        ) : null}
       </button>
     </form>
   );
 }
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3.5 py-3 text-base text-foreground placeholder:text-foreground-subtle transition focus:border-foreground focus:outline-none";
+  "w-full min-h-12 rounded-[12px] border border-white/[0.12] bg-surface-input px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle transition focus:border-copper-light focus:outline-none";
 
-function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+function Field({
+  htmlFor,
+  label,
+  error,
+  children,
+}: {
+  htmlFor: string;
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
   return (
-    // biome-ignore lint/a11y/noLabelWithoutControl: The form control is passed as a child and remains inside the label.
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-foreground-muted">{label}</span>
+    <div className="block">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-foreground-muted">
+        {label}
+      </label>
       {children}
-      {error && <span className="mt-1.5 block text-sm text-coral-deep">{error}</span>}
-    </label>
+      {error ? (
+        <span
+          id={`${htmlFor}-error`}
+          className="mt-1.5 block text-xs font-medium text-copper-light"
+        >
+          {error}
+        </span>
+      ) : null}
+    </div>
   );
 }

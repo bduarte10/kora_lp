@@ -1,13 +1,13 @@
 import { site } from "./site";
 
 export const about = {
-  eyebrow: "Quem faz",
-  title: "A nossa equipe responde pelo seu relatório.",
+  eyebrow: "Quem constrói",
+  title: "Você fala direto com quem projeta e programa.",
   body: [
-    "A Kora GEO é o serviço da Kora para clínicas odontológicas. O contrato é com a nossa empresa, e a equipe responde pelo relatório da sua clínica.",
-    "A pesquisa de setembro que está nesta página foi feita assim: pergunta por pergunta, com data e print.",
+    "A Kora é um estúdio de design de produto, engenharia web e automação com IA baseado em São Paulo. Trabalhamos com empresas que valorizam clareza, velocidade e software bem feito.",
+    "Sem intermediários: quem desenha a interface e estrutura a arquitetura participa da conversa desde o primeiro dia.",
   ],
-  team: { name: "Equipe Kora", detail: "São Paulo", initial: "K" },
+  team: { name: "Equipe Kora", detail: "São Paulo · SP", initial: "K" },
   facts: [
     { label: "Razão social", value: site.legalName },
     { label: "CNPJ", value: site.cnpj },
